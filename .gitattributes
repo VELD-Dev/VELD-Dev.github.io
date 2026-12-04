@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Unity WebGL build output: never touch line endings
+*.wasm      binary
+*.data      binary
+*.unityweb  binary
+*.br        binary
+*.gz        binary
+jouer/Build/*.js -text

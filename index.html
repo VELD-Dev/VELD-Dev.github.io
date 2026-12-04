@@ -1,107 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: https://veld-dev.github.io/">
+<html lang="fr">
 <head>
-    <link rel="stylesheet" href="styles/style.css">
-    <script src="js/github-link.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script type="module">
-        import { Octokit } from "https://cdn.skypack.dev/@octokit/rest";
-    </script>
-    <script></script>
-    <style>
-    </style>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall de l'Humanité</title>
+    <meta name="description" content="2046. Tu te réveilles dans un musée inachevé, avec Nav-E pour seule compagnie. Un jeu de Sérénade Obscure, jouable dans le navigateur.">
 
-    <!--   Q-MOD EMBED CODE   -->
-    <meta property="og:site_name" content="GitHub">
-    <meta property="og:title" content="Q-Mod" />
-    <meta property="og:description" content="The first open-source R&C:Future (+ spin-off) Series modding project." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://veld-dev.github.io/resources/Q-Force_logo.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:url" content="https://veld-dev.github.io/resources/background.jpg" />
-    <meta property="og:url:type" content="image/jpeg" />
-    <!-- END Q-MOD EMBED CODE -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hall de l'Humanité">
+    <meta property="og:description" content="2046. Tu te réveilles dans un musée inachevé, avec Nav-E pour seule compagnie. Jouable dans le navigateur.">
+    <meta property="og:url" content="https://veld-dev.github.io/">
+    <meta property="og:image" content="https://veld-dev.github.io/assets/img/nav-e.png">
+    <meta name="theme-color" content="#07080c">
 
-    <title>Q-Mod - Home</title>
-    <link rel="shortcut icon" type="image/x-icon" href="resources/Q-Force_logo.png">
+    <link rel="icon" type="image/png" href="assets/img/nav-e.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body class="base-body">
-    <a href="./">
-        <div class="base-title-container">
-            <h1 id="project-title" class="base-title">Q-Mod</h1>
-            <h2 id="project-description" class="base-subtitle">The first open-source R&C Future (+ spin-off) Series mods project</h2>
-            <h3 id="credits" class="base-credits">by UY-Ymir, V E L D, BellumZeldaDS</h3>
-        </div>
-    </a>
-    <div class="white-space">
-        <img src="resources/background.jpg" alt="background" style="display:block; margin-right:auto; margin-left:auto; width:100%; margin-top:0px; background: url('resources/wavebar.svg') repeat-x;">
-    </div>
-    <div class="infos-container1">
-        <h4 class="text-header">What is the Q-Mod?</h4>
-        <p class="base-text01">
-            The Q-Mod is basically the first publicly downloadable mod for Ratchet & Clank: Full Frontal Assault. Developed by UY-Ymir and V E L D, tested by BellumZeldaDS and some random victims.
-        </p>
-        <hr>
-        <h4 class="text-header">Why Q-Mod is the first?</h4>
-        <p class="base-text01">
-            Believe it or not, Q-Mod is the first one because the other devs never went to share it. Why? We don't know. Well this is true only for weapon hacks. We're the first who are working on the game optimisation by deleting in-game components and other effects. We are also the first who patch the old bugs of the game, and re-adding old components or creating new. Oh and, know what? We'll also add weapons levels up to 10 for campaign, enemies level up to 8, still in campaign.
-        </p>
-        <hr>
-        <h4 class="text-header">And... What is the difference between the Q-Mod and the Q-Hack?</h4>
-        <p class="base-text01">
-            The Q-Mod patches online and campaign components, e.g. adding slots, re-adding removed components, adding more weapons levels... But the Q-Hack is here to make weapons <b>OVERPOWERED AS HELL (yeahhh)</b> but only in campaign. Oh, and, it works only on client, others can see but can't use the cheat.
-        </p>
-        <hr>
-        <h4 class="text-header">Where do I download it, and HOW??</h4>
-        <p class="base-text01">
-            Don't worry, we made a tutorial for how to download, and the download 
-        </p>
-        <hr>
-    </div>
-    <div class="downloads-content">
-        <h4 class="download-show">Download the mod</h4>
-        <h5 id="last-version" class="mod-version-text-overdownload">Getting the version...</h5>
-        <h5 id="build-authors" class="mod-version-text-overdownload">Getting build author...</h5>
-        <h5 id="download-count-per-versions" class="mod-version-text-overdownload">Getting download count...</h5>
-        <div class="button-group">
-            <a class="github-download-linker" href="https://github.com/FFA-Modding/q-mod/releases" target="_blank">
-                <button class="github-button">From GitHub</button>
-            </a>
-            <a class="direct-download-linker" id="href-direct-download" target="_blank">
-                <button id="direct-link" class="direct-link">Latest Version
-                    <p class="button-file-size" id="file-size-dd">Getting file size...</p>
-                    <p class="download-count-file" id="download-count-per-file">Getting file download...</p>
-                </button>
-            </a>
-        </div>
-        <h4 class="download-show">You don't find what you search ?</h4>
-        <div class="button-group">
-            <a href="releases/">
-                <button class="gotoReleasesButton">See all releases</button>
-            </a>
-        </div>
-    </div>
-    <div class="api">
-        <hr>
-        <div class="api-desc">
-            <h4 class="api-title">Q-Mod Developer API</h4>
-            <p class="api-description">Q-Mod API is an API made to get the games stats in real time, the games started, online players, <b>mods and API releases</b> and more !</p>
-        </div>
-        <div class="redirect-button">
-            <a class="api-redirect-button" href="api/">
-                <button class="api-dl-button">Documentation</button>
-            </a>
-        </div>
-    </div> 
-    <footer>
-        <div class="footer">
-            <p class="base-footer">
-                Open-source modding projects based on Ratchet & Clank™ - Website by V E L D ©2022 for the Q-Mod
-            </p>
-        </div>
+<body>
+    <header class="site-header">
+        <a class="brand" href="./">
+            <img class="pixel" src="assets/img/nav-e.png" alt="">
+            Hall de l'Humanité
+        </a>
+        <nav>
+            <a href="#jeu">Le jeu</a>
+            <a href="#commandes">Commandes</a>
+            <a href="jouer/">Jouer</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img class="nav-e pixel" src="assets/img/nav-e.png" alt="Nav-E, la Navigatrice Experte">
+            <h1>Hall de l'Humanité</h1>
+            <p class="tagline">2046. Tu te réveilles dans un musée que personne n'a eu le temps de terminer. Les humains ont disparu. Il ne reste que toi, et une petite IA qui a peur du noir.</p>
+
+            <div class="dialogue" id="intro-dialogue" aria-live="polite">
+                <div class="speaker">Nav-E</div>
+                <p class="line" id="intro-line">Oh, tu t'es réveillé !</p>
+                <div class="hint">▼ clic</div>
+            </div>
+
+            <a class="btn" href="jouer/">▶ Jouer dans le navigateur</a>
+        </section>
+
+        <section id="jeu">
+            <div class="cards">
+                <article class="card">
+                    <h2>Explore</h2>
+                    <p>Parcours les salles d'un musée de l'avenir, laissé à l'abandon en plein chantier. Allume la lumière, si tu la trouves.</p>
+                </article>
+                <article class="card">
+                    <h2>Nav-E</h2>
+                    <p>La Navigatrice Experte du Hall te suit partout. Elle découvre l'endroit en même temps que toi, et elle a beaucoup de choses à dire.</p>
+                </article>
+                <article class="card">
+                    <h2>Tes clones</h2>
+                    <p>Monte sur une plaque, enregistre tes gestes, et laisse ton clone les rejouer pendant que tu fais autre chose. Boutons, portes, et un peu de coordination avec toi-même.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="commandes">
+            <h2 class="section-title">Commandes</h2>
+            <table class="controls">
+                <tr><td><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Se déplacer</td></tr>
+                <tr><td>Souris</td><td>Regarder autour (clique dans le jeu pour capturer la souris)</td></tr>
+                <tr><td><kbd>Maj</kbd></td><td>Courir</td></tr>
+                <tr><td><kbd>Espace</kbd></td><td>Sauter / réplique suivante</td></tr>
+                <tr><td><kbd>E</kbd></td><td>Interagir</td></tr>
+                <tr><td><kbd>A</kbd> (AZERTY) / <kbd>Q</kbd> (QWERTY)</td><td>Parler à Nav-E</td></tr>
+                <tr><td><kbd>F</kbd></td><td>Terminer l'enregistrement d'un clone</td></tr>
+                <tr><td>Manette</td><td>Prise en charge (sticks, A/B/X/Y, gâchette gauche pour courir)</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Un jeu de Sérénade Obscure · Fait avec Unity
     </footer>
+
+    <script>
+        // Click through Nav-E's first lines, like in the game.
+        (function () {
+            const lines = [
+                "Oh, tu t'es réveillé !",
+                "On dirait que ça fait longtemps que tu dors...",
+                "En fait, on est en 2046 là.",
+                "Il s'est passé un tas de choses pas jolies en 20 ans, tu imagines pas tout ce que les humains ont créé, c'est incroyable !",
+                "Au fait ! Je suis la Navigatrice Experte du Hall de l'Humanité, mais tu peux m'appeler Nav-E !",
+                "J'me demande où on peut allumer la lumière... Tu viens ?"
+            ];
+            const box = document.getElementById("intro-dialogue");
+            const out = document.getElementById("intro-line");
+            let index = 0;
+            let timer = null;
+
+            function type(text) {
+                clearInterval(timer);
+                let i = 0;
+                out.textContent = "";
+                timer = setInterval(() => {
+                    out.textContent = text.slice(0, ++i);
+                    if (i >= text.length) clearInterval(timer);
+                }, 28);
+            }
+
+            box.style.cursor = "pointer";
+            box.addEventListener("click", () => {
+                index = (index + 1) % lines.length;
+                type(lines[index]);
+            });
+        })();
+    </script>
 </body>
 </html>

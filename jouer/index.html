@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jouer · Hall de l'Humanité</title>
+    <meta name="description" content="Joue à Hall de l'Humanité directement dans ton navigateur.">
+    <meta name="theme-color" content="#07080c">
+
+    <link rel="icon" type="image/png" href="../assets/img/nav-e.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../">
+            <img class="pixel" src="../assets/img/nav-e.png" alt="">
+            Hall de l'Humanité
+        </a>
+        <nav>
+            <a href="../#commandes">Commandes</a>
+        </nav>
+    </header>
+
+    <main>
+        <p class="warning" id="mobile-warning" hidden>
+            Ce jeu se joue au clavier et à la souris (ou à la manette). Sur téléphone ou tablette, il risque de ne pas fonctionner.
+        </p>
+
+        <div class="player-wrap" id="player">
+            <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+            <!-- before loading -->
+            <div class="overlay" id="start-overlay">
+                <img class="nav-e pixel" src="../assets/img/nav-e.png" alt="">
+                <button class="btn" id="start-button" type="button">▶ Lancer le jeu</button>
+                <p id="start-info">Le jeu se télécharge au lancement, puis reste en cache pour les prochaines visites.</p>
+            </div>
+
+            <!-- while loading -->
+            <div class="overlay" id="loading-overlay" hidden>
+                <img class="nav-e pixel" src="../assets/img/nav-e.png" alt="">
+                <div class="progress"><div id="progress-fill"></div></div>
+                <div class="progress-label" id="progress-label">Chargement... 0%</div>
+            </div>
+
+            <!-- on failure, or when no build is published yet -->
+            <div class="overlay" id="error-overlay" hidden>
+                <img class="nav-e pixel" src="../assets/img/nav-e.png" alt="">
+                <p id="error-message"></p>
+            </div>
+        </div>
+
+        <div class="player-bar">
+            <span id="build-info"></span>
+            <button class="btn ghost" id="fullscreen-button" type="button" disabled>⛶ Plein écran</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        Un jeu de Sérénade Obscure · Fait avec Unity
+    </footer>
+
+    <script src="../assets/js/player.js"></script>
+</body>
+</html>
