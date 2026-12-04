@@ -8,7 +8,7 @@ index.html              landing page
 jouer/                  Nuit de l'Info 2026 version (the one evaluated): index.html, build.json, Build/
 jouer-maj/              updated version, clearly marked HORS Nuit de l'Info: same layout
 assets/                 css, js (player.js loads the game), images
-tools/publish-build.sh  copies a Unity WebGL build into jouer/
+tools/publish-build.sh  copies a Unity WebGL build into jouer-maj/ (or jouer/ with --ndi)
 ```
 
 ## Publishing a new build of the game
