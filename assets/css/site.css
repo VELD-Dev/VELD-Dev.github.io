@@ -322,3 +322,46 @@ kbd {
 @media (max-width: 640px) {
     .credits > div { grid-template-columns: 1fr; gap: 0.25rem; }
 }
+
+/* ---------- edition banners (Nuit de l'Info vs updated) ---------- */
+
+.edition {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 1rem 0 0;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid;
+}
+
+.edition strong:first-child { font-family: var(--pixel); font-size: 0.7rem; line-height: 1.6; }
+.edition span { font-size: 0.95rem; }
+
+.edition--ndi { background: #0c1f1a; border-color: var(--accent-dim); color: #c9f5e8; }
+.edition--ndi strong:first-child { color: var(--accent); }
+
+.edition--maj { background: #2a1408; border-color: #c2621c; color: #ffd9b8; }
+.edition--maj strong:first-child { color: #ff9a4a; font-size: 0.8rem; }
+.edition--maj a { color: #ffb070; }
+
+.overlay-tag {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #c2621c;
+    border-radius: 8px;
+    color: #ff9a4a !important;
+    font-family: var(--pixel);
+    font-size: 0.55rem;
+}
+
+/* ---------- build details under the player ---------- */
+
+.build-info { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.build-info b { color: var(--text); font-weight: 600; }
+
+/* ---------- versions on the landing page ---------- */
+
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.hero-actions .btn small { display: block; margin-top: 0.4rem; font-size: 0.5rem; opacity: 0.75; }
+
+.version-note { margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }

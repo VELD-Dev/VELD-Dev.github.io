@@ -30,6 +30,7 @@
             <a href="#commandes">Commandes</a>
             <a href="#credits">Crédits</a>
             <a href="jouer/">Jouer</a>
+            <a href="jouer-maj/">Version à jour</a>
         </nav>
     </header>
 
@@ -41,11 +42,19 @@
 
             <div class="dialogue" id="intro-dialogue" aria-live="polite">
                 <div class="speaker">Navigatrice Experte (Nav-E)</div>
-                <p class="line" id="intro-line">Oh, tu t'es réveillé !</p>
+                <p class="line" id="intro-line">Bienvenue au Hall de l'Humanité ! Je suis ta guide. Experte. Enfin, c'est moi qui l'ai décidé.</p>
                 <div class="hint">▼ clic</div>
             </div>
 
-            <a class="btn" href="jouer/">▶ Jouer dans le navigateur</a>
+            <div class="hero-actions">
+                <a class="btn" href="jouer/">▶ Jouer<small>Version Nuit de l'Info</small></a>
+                <a class="btn ghost" href="jouer-maj/">Version mise à jour<small>Hors Nuit de l'Info · non évaluée</small></a>
+            </div>
+            <p class="version-note">
+                La version de la Nuit de l'Info 2026 est celle à évaluer
+                (<a href="https://github.com/VELD-Dev/hall-humanite/releases/tag/1.0.0">release 1.0.0</a>).
+                Le jeu continue d'évoluer à côté, sur <a href="https://github.com/VELD-Dev/hall-humanite">GitHub</a>.
+            </p>
         </section>
 
         <section id="jeu">
@@ -103,15 +112,13 @@
     </footer>
 
     <script>
-        // Click through Nav-E's first lines, like in the game.
+        // A few lines from Nav-E, one per click (not the game's intro, to keep it a surprise).
         (function () {
             const lines = [
-                "Oh, tu t'es réveillé !",
-                "On dirait que ça fait longtemps que tu dors...",
-                "En fait, on est en 2046 là.",
-                "Il s'est passé un tas de choses pas jolies en 20 ans, tu imagines pas tout ce que les humains ont créé, c'est incroyable !",
-                "Au fait ! Je suis la Navigatrice Experte du Hall de l'Humanité, mais tu peux m'appeler Nav-E !",
-                "J'me demande où on peut allumer la lumière... Tu viens ?"
+                "Bienvenue au Hall de l'Humanité ! Je suis ta guide. Experte. Enfin, c'est moi qui l'ai décidé.",
+                "Le musée n'est pas tout à fait fini... mais c'est ce qui fait son charme, non ?",
+                "Si tu trouves l'interrupteur, préviens-moi. C'est pas que j'ai peur du noir, hein.",
+                "Psst ! Il y a deux versions : celle de la Nuit de l'Info, et une plus récente. Ne te trompe pas de porte !"
             ];
             const box = document.getElementById("intro-dialogue");
             const out = document.getElementById("intro-line");

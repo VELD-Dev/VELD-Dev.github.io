@@ -5,10 +5,8 @@ Served as-is by GitHub Pages from `main`; there is no build step.
 
 ```
 index.html              landing page
-jouer/index.html        player page
-jouer/build.json        which build files to load (written by the publish script)
-jouer/Build/            the Unity WebGL build
-jouer/StreamingAssets/  (only if the game has some)
+jouer/                  Nuit de l'Info 2026 version (the one evaluated): index.html, build.json, Build/
+jouer-maj/              updated version, clearly marked HORS Nuit de l'Info: same layout
 assets/                 css, js (player.js loads the game), images
 tools/publish-build.sh  copies a Unity WebGL build into jouer/
 ```
@@ -23,12 +21,15 @@ tools/publish-build.sh  copies a Unity WebGL build into jouer/
      such builds.
    - Leave **Data Caching** on, so returning players don't download the game again.
 2. Build for WebGL into any folder (outside this repository), e.g. `~/Builds/HallWebGL`.
-3. Publish it here:
+3. Publish it here. By default this goes to the updated version (`jouer-maj/`), and it records
+   the commit of the game repository (`GAME_REPO`, by default the Unity project):
    ```sh
    tools/publish-build.sh ~/Builds/HallWebGL        # optional 2nd argument: version label
-   git add -A jouer && git commit -m "Publish game build" && git push
+   git add -A jouer-maj && git commit -m "Publish game build" && git push
    ```
-4. After a minute or two it is live at <https://veld-dev.github.io/jouer/>.
+   `--ndi` publishes to `jouer/` instead, the Nuit de l'Info version; it asks for confirmation,
+   since that page is the one being evaluated.
+4. After a minute or two it is live at <https://veld-dev.github.io/jouer-maj/>.
 
 Each publish writes a new `version` in `build.json`, which is appended to the file URLs so
 browsers and Unity's cache pick up the new build instead of a stale one.

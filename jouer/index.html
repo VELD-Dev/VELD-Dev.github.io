@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jouer · Hall de l'Humanité</title>
+    <title>Jouer (Nuit de l'Info) · Hall de l'Humanité</title>
     <meta name="description" content="Joue à Hall de l'Humanité directement dans ton navigateur.">
     <meta name="theme-color" content="#07080c">
 
@@ -25,6 +25,13 @@
     </header>
 
     <main>
+        <div class="edition edition--ndi">
+            <strong>Version officielle Nuit de l'Info 2026</strong>
+            <span>C'est la version rendue à la fin de l'événement, celle à évaluer
+            (<a href="https://github.com/VELD-Dev/hall-humanite/releases/tag/1.0.0" target="_blank" rel="noopener">release 1.0.0 sur GitHub</a>).
+            Une <a href="../jouer-maj/">version mise à jour (hors Nuit de l'Info)</a> existe aussi.</span>
+        </div>
+
         <p class="warning" id="mobile-warning" hidden>
             Ce jeu se joue au clavier et à la souris (ou à la manette). Sur téléphone ou tablette, il risque de ne pas fonctionner.
         </p>
@@ -54,7 +61,7 @@
         </div>
 
         <div class="player-bar">
-            <span id="build-info"></span>
+            <span class="build-info" id="build-info"></span>
             <button class="btn ghost" id="fullscreen-button" type="button" disabled>⛶ Plein écran</button>
         </div>
     </main>

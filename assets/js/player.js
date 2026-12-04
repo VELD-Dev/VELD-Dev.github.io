@@ -101,13 +101,37 @@
         })
         .then((json) => {
             build = json;
-            const parts = [];
-            if (build.productVersion) parts.push("Version " + build.productVersion);
-            if (build.publishedAt) parts.push("publiée le " + new Date(build.publishedAt).toLocaleDateString("fr-FR"));
-            if (build.totalBytes) parts.push(formatSize(build.totalBytes) + " à télécharger");
-            $("build-info").textContent = parts.join(" · ");
+            showBuildInfo();
         })
         .catch(() => {
-            showError("Le jeu n'est pas encore publié ici. Reviens un peu plus tard !");
+            const page = document.body.dataset.emptyMessage;
+            showError(page || "Le jeu n'est pas encore publié ici. Reviens un peu plus tard !");
         });
+
+    // Version, publication date and time (Paris time, the event's), commit, download size.
+    function showBuildInfo() {
+        const info = $("build-info");
+        const item = (label, value, href) => {
+            const span = document.createElement("span");
+            span.append(label + " ");
+            const b = document.createElement(href ? "a" : "b");
+            b.textContent = value;
+            if (href) { b.href = href; b.target = "_blank"; b.rel = "noopener"; }
+            span.append(b);
+            info.append(span);
+        };
+
+        if (build.productVersion) item("Version", build.productVersion);
+        if (build.publishedAt) {
+            const when = new Date(build.publishedAt).toLocaleString("fr-FR", {
+                timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "short",
+            });
+            item("Mise en ligne le", when + " (heure de Paris)");
+        }
+        if (build.commit) {
+            const href = build.repository ? build.repository.replace(/\/$/, "") + "/commit/" + build.commit : null;
+            item("Commit", build.commit.slice(0, 7) + (build.dirty ? " + modifs locales" : ""), href);
+        }
+        if (build.totalBytes) item("Taille", formatSize(build.totalBytes));
+    }
 })();

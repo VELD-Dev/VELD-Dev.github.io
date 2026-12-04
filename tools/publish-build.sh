@@ -1,16 +1,35 @@
 #!/usr/bin/env bash
-# Copies a Unity WebGL build into jouer/ and writes jouer/build.json for the player page.
+# Copies a Unity WebGL build into a player page and writes its build.json.
 #
-# Usage: tools/publish-build.sh <unity-webgl-build-folder> [version]
+# Usage: tools/publish-build.sh [--ndi] <unity-webgl-build-folder> [version]
+#   (default)                   publishes to jouer-maj/, the updated version (hors Nuit de l'Info)
+#   --ndi                       publishes to jouer/, the Nuit de l'Info version. That page is the
+#                               one being evaluated: only for fixing it, never for updates.
 #   <unity-webgl-build-folder>  the folder Unity built into (the one holding index.html and Build/)
 #   [version]                   shown on the page; defaults to the productVersion of the build
 #
-# Then review and commit: git add -A jouer && git commit -m "Publish game build" && git push
+# The commit of the game repository is recorded too (GAME_REPO, by default the Unity project).
+#
+# Then review and commit: git add -A jouer-maj && git commit -m "Publish game build" && git push
 set -euo pipefail
 
-SRC="${1:?Usage: $0 <unity-webgl-build-folder> [version]}"
+TARGET=jouer-maj
+if [ "${1:-}" = "--ndi" ]; then
+    TARGET=jouer
+    shift
+fi
+
+SRC="${1:?Usage: $0 [--ndi] <unity-webgl-build-folder> [version]}"
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$SITE/jouer"
+DEST="$SITE/$TARGET"
+DEFAULT_GAME_REPO="$HOME/Unity Projects/Musée De L'Avenir"
+GAME_REPO="${GAME_REPO:-$DEFAULT_GAME_REPO}"
+
+if [ "$TARGET" = jouer ]; then
+    echo "warning: replacing the Nuit de l'Info version (jouer/), the one being evaluated." >&2
+    read -r -p "Type NDI to confirm: " answer
+    [ "$answer" = NDI ] || { echo "aborted" >&2; exit 1; }
+fi
 
 [ -d "$SRC/Build" ] || { echo "error: $SRC/Build not found; give the folder Unity built the WebGL player into." >&2; exit 1; }
 
@@ -55,12 +74,23 @@ mkdir -p "$DEST/Build"
 cp -a "$SRC/Build/." "$DEST/Build/"
 [ -d "$SRC/StreamingAssets" ] && cp -a "$SRC/StreamingAssets" "$DEST/StreamingAssets"
 
+# Which game commit this build comes from, and whether it had uncommitted changes.
+COMMIT=""; DIRTY=""; REPOSITORY=""
+if git -C "$GAME_REPO" rev-parse --git-dir >/dev/null 2>&1; then
+    COMMIT=$(git -C "$GAME_REPO" rev-parse HEAD)
+    [ -n "$(git -C "$GAME_REPO" status --porcelain)" ] && DIRTY=1
+    REPOSITORY=$(git -C "$GAME_REPO" remote get-url origin 2>/dev/null \
+        | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##' || true)
+else
+    echo "warning: $GAME_REPO is not a git repository; no commit recorded (set GAME_REPO)." >&2
+fi
+
 TOTAL=$(du -cb "$DEST/Build"/* | tail -n1 | cut -f1)
 PUBLISHED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 LOADER="$LOADER" DATA="$DATA" FRAMEWORK="$FRAMEWORK" CODE="$CODE" SYMBOLS="$SYMBOLS" \
 PRODUCT_NAME="$PRODUCT_NAME" COMPANY_NAME="$COMPANY_NAME" VERSION="$VERSION" \
-PUBLISHED_AT="$PUBLISHED_AT" TOTAL="$TOTAL" python3 - "$DEST/build.json" <<'EOF'
+PUBLISHED_AT="$PUBLISHED_AT" TOTAL="$TOTAL" COMMIT="$COMMIT" DIRTY="$DIRTY" REPOSITORY="$REPOSITORY" python3 - "$DEST/build.json" <<'EOF'
 import json, os, sys
 def e(k):
     v = os.environ.get(k) or None
@@ -82,6 +112,9 @@ json.dump({
     "version": e("PUBLISHED_AT"),
     "publishedAt": e("PUBLISHED_AT"),
     "totalBytes": int(os.environ["TOTAL"]),
+    "commit": e("COMMIT"),
+    "dirty": bool(e("DIRTY")),
+    "repository": e("REPOSITORY"),
 }, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 EOF
 
