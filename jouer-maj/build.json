@@ -6,8 +6,11 @@
   "symbols": null,
   "productName": "Hall de l'Humanité",
   "companyName": "Sérénade Obscure",
-  "productVersion": "1.0.0",
-  "version": "2026-12-04T09:40:49Z",
-  "publishedAt": "2026-12-04T09:40:49Z",
-  "totalBytes": 13314013
+  "productVersion": "1.1.0",
+  "version": "2026-12-05T16:57:18Z",
+  "publishedAt": "2026-12-05T16:57:18Z",
+  "totalBytes": 61723342,
+  "commit": "d1730d3b8fb272d66cb68ba98dba21d305b5c63326692c5e136a3a9a66a6dce8",
+  "dirty": true,
+  "repository": "https://github.com/VELD-Dev/hall-humanite"
 }
