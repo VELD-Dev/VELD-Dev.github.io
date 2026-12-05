@@ -123,10 +123,13 @@
 
         if (build.productVersion) item("Version", build.productVersion);
         if (build.publishedAt) {
-            const when = new Date(build.publishedAt).toLocaleString("fr-FR", {
-                timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "short",
-            });
-            item("Mise en ligne le", when + " (heure de Paris)");
+            // <body data-hide-time> shows the date only (the Nuit de l'Info page)
+            const dateOnly = "hideTime" in document.body.dataset;
+            const options = dateOnly
+                ? { timeZone: "Europe/Paris", dateStyle: "long" }
+                : { timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "short" };
+            const when = new Date(build.publishedAt).toLocaleString("fr-FR", options);
+            item("Mise en ligne le", when + (dateOnly ? "" : " (heure de Paris)"));
         }
         if (build.commit) {
             const href = build.repository ? build.repository.replace(/\/$/, "") + "/commit/" + build.commit : null;
